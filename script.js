@@ -4,6 +4,10 @@ let pattern = [2, 2, 4, 3, 2, 1, 2, 4];
 let progress = 0; 
 let gamePlaying = false;
 
+let tonePlaying = false;
+let volume = 0.5;
+
+
 // store the start and stop buttons
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
