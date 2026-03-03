@@ -15,6 +15,8 @@ const nextClueWaitTime = 1000; //how long to wait before starting playback of th
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
 
+let guessCounter = 0;
+
 // Add your functions here
 function startGame() {
   //function body
@@ -52,6 +54,9 @@ function playSingleClue(btn) {
 function playClueSequence() {
   context.resume();
   let delay = nextClueWaitTime; //set delay to initial wait time
+
+  guessCounter = 0;
+
   for (let i = 0; i <= progress; i++) {
     // for each clue that is revealed so far
     console.log("play single clue: " + pattern[i] + " in " + delay + "ms");
@@ -60,6 +65,45 @@ function playClueSequence() {
     delay += cluePauseTime;
   }
 }
+
+function loseGame() {
+  stopGame();
+  alert("You lost!");
+
+}
+
+function winGame() {
+  stopGame();
+  alert("You won!");
+
+}
+
+function guess(btn) {
+  console.log("user guessed: " + btn);
+  if (!gamePlaying) {
+    return;
+  }
+
+  // add game logic here
+  if (pattern[guessCounter] == btn) {
+    if (guessCounter == progress) {
+      if (progress == pattern.length - 1) {
+        winGame();
+      }
+      else {
+        progress++;
+        playClueSequence();
+      }
+    }
+    else {
+      guessCounter++;
+    }
+  }
+  else {
+    loseGame();
+  }
+}
+
 
 // Sound Synthesis Functions for Steps 6-8
 // You do not need to edit the below code
