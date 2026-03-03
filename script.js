@@ -1,6 +1,29 @@
 //Add your global variables here
+//Global Variables
+let pattern = [2, 2, 4, 3, 2, 1, 2, 4];
+let progress = 0; 
+let gamePlaying = false;
+
+// store the start and stop buttons
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
 
 // Add your functions here
+function startGame() {
+  //function body
+  progress = 0;
+  gamePlaying = true;
+
+  // swap the Start and Stop buttons
+  startBtn.classList.add("hidden");
+  stopBtn.classList.remove("hidden");
+}
+
+function stopGame() {
+  gamePlaying = false;
+  startBtn.classList.remove("hidden");
+  stopBtn.classList.add("hidden");
+}
 
 // Sound Synthesis Functions for Steps 6-8
 // You do not need to edit the below code
